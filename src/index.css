@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 47% 15%;
+    --card-foreground: 213 31% 91%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 222 47% 20%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 222 47% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 47% 22%;
+    --input: 222 47% 20%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    @apply h-full w-full;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Dark selects globally */
+  select {
+    color-scheme: dark;
+  }
+  select option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+/* ── Theme: Pure Black / Midnight ─────────────────────────────────────────── */
+.theme-black {
+  --background: 0 0% 5%;
+  --foreground: 213 31% 91%;
+  --card: 0 0% 9%;
+  --card-foreground: 213 31% 91%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 5%;
+  --secondary: 0 0% 13%;
+  --secondary-foreground: 213 31% 91%;
+  --muted: 0 0% 11%;
+  --muted-foreground: 215 20% 60%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 0 0% 5%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+  --input: 0 0% 13%;
+  --ring: 217 91% 60%;
+}
+
+/* ── Theme: Dark Green / Emerald ──────────────────────────────────────────── */
+.theme-green {
+  --background: 158 30% 8%;
+  --foreground: 155 20% 91%;
+  --card: 158 25% 12%;
+  --card-foreground: 155 20% 91%;
+  --primary: 142 70% 45%;
+  --primary-foreground: 158 30% 8%;
+  --secondary: 158 20% 17%;
+  --secondary-foreground: 155 20% 91%;
+  --muted: 158 20% 14%;
+  --muted-foreground: 155 15% 58%;
+  --accent: 142 70% 45%;
+  --accent-foreground: 158 30% 8%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 158 20% 22%;
+  --input: 158 20% 17%;
+  --ring: 142 70% 45%;
+}
+
+/* ── Theme: Dark Purple / Violet ──────────────────────────────────────────── */
+.theme-purple {
+  --background: 262 30% 8%;
+  --foreground: 262 20% 91%;
+  --card: 262 25% 12%;
+  --card-foreground: 262 20% 91%;
+  --primary: 262 83% 65%;
+  --primary-foreground: 262 30% 8%;
+  --secondary: 262 20% 17%;
+  --secondary-foreground: 262 20% 91%;
+  --muted: 262 20% 14%;
+  --muted-foreground: 262 15% 58%;
+  --accent: 262 83% 65%;
+  --accent-foreground: 262 30% 8%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 262 20% 22%;
+  --input: 262 20% 17%;
+  --ring: 262 83% 65%;
+}
+
+@layer components {
+  /* Custom drag region for frameless window */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Glass card */
+  .glass {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+
+  /* Status badges */
+  .status-open {
+    @apply bg-blue-500/20 text-blue-400 border-blue-500/30;
+  }
+  .status-occupied {
+    @apply bg-amber-500/20 text-amber-400 border-amber-500/30;
+  }
+  .status-closed {
+    @apply bg-green-500/20 text-green-400 border-green-500/30;
+  }
+  .status-reserved {
+    @apply bg-purple-500/20 text-purple-400 border-purple-500/30;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent;
+  }
+}
